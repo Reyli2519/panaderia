@@ -1,0 +1,1595 @@
+/* ==========================================================================
+   PANADERÍA Y PASTELERÍA "EL SEÑOR", C.A.
+   Diseño Profesional de Panadería Artesanal Moderna e Interactiva
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-app: #fdfaf5;
+    --bg-surface: rgba(255, 255, 255, 0.95);
+    --bg-subtle: #f7f1e8;
+    --sidebar-bg: #1b120c;
+    --primary: #d97706;
+    --primary-hover: #b45309;
+    --primary-light: #fef3c7;
+    --accent-crust: #92400e;
+    --text-main: #1f140e;
+    --text-secondary: #574133;
+    --text-muted: #7c6555;
+    --border-color: #eadfce;
+    --border-subtle: #f3ece1;
+
+    --success-bg: #ecfdf5;
+    --success-text: #047857;
+    --success-border: #a7f3d0;
+
+    --warning-bg: #fffbeb;
+    --warning-text: #b45309;
+    --warning-border: #fde68a;
+
+    --danger-bg: #fef2f2;
+    --danger-text: #be123c;
+    --danger-border: #fecdd3;
+
+    --info-bg: #fef3c7;
+    --info-text: #92400e;
+    --info-border: #fde68a;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 2px 8px -2px rgba(31, 20, 14, 0.07), 0 1px 3px -1px rgba(31, 20, 14, 0.05);
+    --shadow-md: 0 12px 28px -6px rgba(31, 20, 14, 0.12), 0 4px 10px -3px rgba(31, 20, 14, 0.06);
+    --shadow-lg: 0 24px 48px -12px rgba(31, 20, 14, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-app);
+    background-image:
+        linear-gradient(180deg, rgba(253, 250, 245, 0.90) 0%, rgba(251, 245, 236, 0.94) 100%),
+        url('/images/fondo-panaderia.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--primary-hover);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Layout Principal */
+.layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Barra Lateral de Panadería Profesional */
+.sidebar {
+    width: 268px;
+    background:
+        linear-gradient(180deg, rgba(27, 18, 12, 0.94) 0%, rgba(20, 12, 8, 0.98) 100%),
+        url('/images/fondo-panaderia.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fdf8f2;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(251, 191, 36, 0.16);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-shadow: 4px 0 24px rgba(15, 10, 6, 0.22);
+}
+
+.sidebar-brand {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #92400e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.brand-text h1 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.brand-text span {
+    font-size: 11.5px;
+    color: #fcd34d;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    padding: 18px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.nav-section-title {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #d6bfa9;
+    padding: 14px 12px 5px;
+    font-weight: 700;
+    opacity: 0.75;
+}
+
+.nav-section-title:first-child {
+    padding-top: 2px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    color: #ede0d4;
+    font-weight: 600;
+    font-size: 13.5px;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.9;
+    color: #fbbf24;
+    transition: transform 0.22s ease, color 0.22s ease;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    background-color: rgba(251, 191, 36, 0.14);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.nav-link:hover svg {
+    transform: scale(1.15) rotate(-4deg);
+    color: #fde68a;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.38);
+}
+
+.nav-link.active svg {
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    padding: 15px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(12, 7, 4, 0.75);
+}
+
+.user-profile-mini {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #d97706, #78350f);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    border: 1px solid rgba(253, 230, 138, 0.35);
+}
+
+.user-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-meta strong {
+    display: block;
+    font-size: 12.5px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-meta span {
+    display: block;
+    font-size: 11px;
+    color: #fcd34d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-logout-icon {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fde68a;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-logout-icon:hover {
+    background: #e11d48;
+    border-color: #f43f5e;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Área Principal y Barra Superior */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    background: rgba(255, 252, 247, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-title h2 {
+    font-size: 19px;
+    color: var(--text-main);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bcv-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    padding: 7px 16px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+}
+
+.bcv-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.bcv-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #92400e;
+}
+
+.bcv-value {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.content-container {
+    padding: 26px 32px;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Banner Hero de Panadería con Imagen de Pan Recién Horneado */
+.bakery-hero {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    background:
+        linear-gradient(95deg, rgba(24, 13, 7, 0.88) 0%, rgba(43, 24, 12, 0.72) 55%, rgba(24, 13, 7, 0.35) 100%),
+        url('/images/fondo-panaderia.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.bakery-hero-text {
+    max-width: 620px;
+}
+
+.bakery-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245, 158, 11, 0.25);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    color: #fde68a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.bakery-hero h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.bakery-hero p {
+    font-size: 13.5px;
+    color: #f3e5d8;
+}
+
+.bakery-hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Cabecera de Página (Toolbar de Acciones) */
+.page-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.page-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.page-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Tarjetas de Métricas (KPIs) */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kpi-card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.kpi-card > div:first-child {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+}
+
+.kpi-card.success::before {
+    background: #059669;
+}
+
+.kpi-card.danger::before {
+    background: #e11d48;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #f59e0b;
+}
+
+.kpi-card .kpi-label {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-card .kpi-value {
+    font-size: clamp(17px, 1.55vw, 23px);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.kpi-card .kpi-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.3;
+}
+
+.kpi-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    background: #fef3c7;
+    color: #b45309;
+    transition: transform 0.25s ease;
+}
+
+.kpi-card:hover .kpi-icon {
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.kpi-card.success .kpi-icon {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.kpi-card.danger .kpi-icon {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+/* Rejillas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.grid-pos {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .grid-2, .grid-pos {
+        grid-template-columns: 1fr;
+    }
+    .layout-wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+}
+
+/* Tarjetas de Contenido */
+.card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px 22px;
+    background: rgba(255, 251, 245, 0.85);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.card-header h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+}
+
+.card-body {
+    padding: 20px 22px;
+}
+
+.card-body.p-0 {
+    padding: 0;
+}
+
+/* Tablas Limpias */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+table.table th {
+    background: #faf5ed;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+table.table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s ease;
+}
+
+table.table tr:last-child td {
+    border-bottom: none;
+}
+
+table.table tbody tr:hover td {
+    background-color: #fef9f0;
+}
+
+table.table td strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+/* Insignias (Badges) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.badge-optimo, .badge-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+.badge-preventivo, .badge-warning {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    border-color: var(--warning-border);
+}
+
+.badge-critico, .badge-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+}
+
+.badge-info {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: var(--info-border);
+}
+
+/* Filtros tipo Píldora Interactivos */
+.filter-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5ede0;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.filter-pill:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.55);
+    transform: translateY(-1px);
+}
+
+.filter-pill.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+}
+
+/* Formularios y Botones Altamente Interactivos */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.form-control {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1px solid #d9cbb8;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+}
+
+/* Botones Interactivos con Efecto Brillo y Elevación 3D */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.45s ease;
+}
+
+.btn:hover::after {
+    left: 130%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.32);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.42);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(4, 120, 87, 0.38);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(190, 18, 60, 0.38);
+}
+
+.btn-outline {
+    background: #ffffff;
+    border-color: #d6c5b0;
+    color: var(--text-main);
+    box-shadow: 0 1px 3px rgba(31, 20, 14, 0.05);
+}
+
+.btn-outline:hover {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.15);
+}
+
+.btn-sm {
+    padding: 6px 13px;
+    font-size: 12px;
+}
+
+/* Tarjetas de Producto Interactivas en Punto de Venta */
+.item-pos-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.item-pos-card:hover {
+    transform: translateY(-4px);
+    border-color: #f59e0b;
+    box-shadow: var(--shadow-md);
+}
+
+/* Ventanas Modales */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 15, 10, 0.62);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 620px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    padding: 18px 22px;
+    background: #faf5ed;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.modal-close {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+}
+
+.modal-close:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 22px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Alertas Flash */
+.alert {
+    padding: 13px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 13.5px;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+.alert-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+}
+
+/* Pantalla de Login con Pan Recién Horneado de Fondo Profesional */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        linear-gradient(135deg, rgba(22, 12, 6, 0.78) 0%, rgba(46, 25, 12, 0.58) 100%),
+        url('/images/fondo-panaderia.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-card {
+    background: rgba(255, 252, 248, 0.96);
+    backdrop-filter: blur(14px);
+    width: 100%;
+    max-width: 450px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(253, 230, 138, 0.45);
+    overflow: hidden;
+}
+
+.auth-header {
+    padding: 28px 28px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(180deg, rgba(254, 243, 199, 0.45) 0%, transparent 100%);
+}
+
+.auth-header .brand-logo {
+    margin: 0 auto 14px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+}
+
+.auth-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.auth-header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.auth-body {
+    padding: 24px 28px 28px;
+}
+
+/* Visor Elegante de Contraseña con Ícono SVG */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #8c7362;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.password-toggle-btn:hover,
+.password-toggle-btn.active {
+    color: #d97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+/* Sistema Propio de Validación Visual Interactiva (No HTML5 Nativo) */
+.form-control.input-invalid {
+    border-color: #e11d48 !important;
+    background-color: #fff1f2 !important;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16) !important;
+    animation: shakeField 0.28s ease-in-out;
+}
+
+.form-control.input-valid {
+    border-color: #10b981 !important;
+    background-color: #f0fdf4 !important;
+}
+
+.field-error-msg {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    padding: 5px 9px;
+    background: #ffe4e6;
+    border-left: 3px solid #e11d48;
+    border-radius: 6px;
+    color: #9f1239;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    animation: fadeInError 0.18s ease-out;
+}
+
+@keyframes shakeField {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+@keyframes fadeInError {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.validation-toast {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 9999;
+    max-width: 420px;
+    background: #fff1f2;
+    border: 1.5px solid #fda4af;
+    border-left: 5px solid #e11d48;
+    color: #881337;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(136, 19, 55, 0.22);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: fadeInError 0.22s ease-out;
+}
+
+/* Renglones de Múltiples Productos en Compras y Proveedores */
+.multi-items-box {
+    border: 1px solid #e2d5c3;
+    background: #fdfaf5;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.multi-item-row {
+    background: #ffffff;
+    border: 1px solid #eadfce;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.multi-item-row:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
+}
+
+.insumos-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+    max-height: 175px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #fdfaf5;
+    border: 1px solid #e2d5c3;
+    border-radius: 10px;
+}
+
+.insumo-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.insumo-check-item:hover {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+/* Tablas Compactas, Celdas Truncadas y Botón Ojito (Ver Detalle) */
+.table-compact th,
+.table-compact td {
+    padding: 11px 13px;
+}
+
+.cell-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+.cell-truncate {
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1px solid #d6c5b0;
+    background: #ffffff;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-eye:hover {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #b45309;
+    transform: translateY(-1px) scale(1.06);
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.18);
+}
+
+/* Modal de Detalles (Ojito) */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .detail-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.detail-item {
+    background: #fdfaf5;
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    padding: 11px 14px;
+}
+
+.detail-highlight {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 13px 15px;
+}
+
+.detail-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+/* Campo Fijo de Solo Lectura (Ej: IVA 16% SENIAT) */
+.readonly-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e5d5be;
+    border-radius: var(--radius-sm);
+    background: #f8f2e8;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: not-allowed;
+    user-select: none;
+}
+
+/* Calculadora Multimoneda de Vuelto en POS */
+.calc-box {
+    background: #fdfaf5;
+    border: 1px solid #e5d5be;
+    border-radius: 13px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.calc-tabs {
+    display: inline-flex;
+    background: #f1e6d6;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+}
+
+.calc-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.calc-tab.active {
+    background: #ffffff;
+    color: #b45309;
+    box-shadow: 0 1px 4px rgba(31, 20, 14, 0.10);
+}
+
+.calc-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.calc-chip {
+    border: 1px solid #d9cbb8;
+    background: #ffffff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.calc-chip:hover {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.calc-chip-exact {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+.calc-chip-exact:hover {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.calc-chip-clear {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #be123c;
+    margin-left: auto;
+}
+
+.calc-chip-clear:hover {
+    background: #ffe4e6;
+    border-color: #f43f5e;
+}
+
+.calc-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.calc-prefix {
+    position: absolute;
+    left: 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.calc-input-wrap .form-control {
+    padding: 8px 10px 8px 34px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.calc-result {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.calc-result-ok {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.calc-result-danger {
+    background: #fef2f2;
+    border-color: #fecdd3;
+}
+
+/* Grid compacto en panel derecho del POS (2 columnas limpias en escritorio) */
+.pos-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 520px) {
+    .pos-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel de Pago Mixto (Efectivo + Digital) */
+.mixto-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 12px;
+}
+
+.mixto-summary {
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Confirmación integrada dentro de modales (reemplaza confirm() nativo) */
+.inline-confirm-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    animation: fadeInError 0.18s ease-out;
+}
+
+/* Mejor alineación de tarjetas de productos en el POS */
+.item-pos-card strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+}
+
+/* Estilos Personalizados de SweetAlert2 (Tema Artesanal Panadería El Señor) */
+.swal2-container {
+    z-index: 20000 !important;
+    backdrop-filter: blur(4px);
+}
+
+.swal-panaderia-popup {
+    border-radius: 18px !important;
+    border: 1px solid #eadfce !important;
+    box-shadow: 0 24px 56px rgba(31, 20, 14, 0.28) !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    padding: 24px 22px !important;
+}
+
+.swal-panaderia-title {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    color: #1f140e !important;
+    letter-spacing: -0.02em !important;
+}
+
+.swal-panaderia-confirm,
+.swal-panaderia-cancel {
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    padding: 10px 20px !important;
+    font-family: inherit !important;
+}
+
+.swal-error-list {
+    margin: 0;
+    padding: 10px 14px 10px 28px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 4px solid #e11d48;
+    border-radius: 10px;
+    color: #881337;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.swal-error-list li {
+    margin-bottom: 4px;
+}
+
+.swal-error-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Scrollbar Sutil con Identidad Cálida */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5ede0;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4bfa5;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b89b78;
+}
+
+/* Impresión */
+@media print {
+    .sidebar, .topbar, .no-print, .page-toolbar, .bakery-hero {
+        display: none !important;
+    }
+    body, .main-area, .content-container {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+}
